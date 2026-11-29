@@ -351,5 +351,11 @@
     "title": "Release script path filter: only bump and publish packages whose files changed",
     "created_at": "2026-10-13T08:25:22.204685+00:00",
     "promoted_to": null
+  },
+  {
+    "id": "I-053",
+    "title": "Gate 1: cross-project quality gates (fix needs a test), warn mode",
+    "created_at": "2026-11-29T01:16:44.385068+00:00",
+    "promoted_to": null
   }
 ]
