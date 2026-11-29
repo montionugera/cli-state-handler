@@ -682,8 +682,9 @@
     "title": "Gate 1: cross-project quality gates (fix needs a test), warn mode",
     "from_idea": "I-053",
     "created_at": "2026-11-29T01:16:49.488772+00:00",
-    "claimed_by": null,
-    "status": "open",
-    "release_version": null
+    "claimed_by": "claude-a6c35399",
+    "status": "claimed",
+    "release_version": null,
+    "claimed_at": "2026-11-29T01:16:52.052475+00:00"
   }
 ]
