@@ -1,0 +1,2 @@
+# Exempt commits from qg-bugfix-needs-test.sh (7+ hex sha prefix and reason).
+# Format: <sha> <reason>
