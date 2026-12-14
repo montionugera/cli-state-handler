@@ -64,7 +64,12 @@ run_slot() {
 # SLOT 1 - build / typecheck (e.g. `pnpm build && pnpm check`, `go vet ./...`, `mypy app`)
 slot_build_typecheck() {
   if [ -f "package.json" ]; then
-    pnpm install --prefer-offline 2>/dev/null || pnpm install
+    LOCK_STAMP="node_modules/.pnpm-lock.sha256"
+    LOCK_SHA="$(shasum -a 256 pnpm-lock.yaml | awk '{print $1}')"
+    if [ ! -d node_modules ] || [ ! -f "$LOCK_STAMP" ] || [ "$(cat "$LOCK_STAMP" 2>/dev/null)" != "$LOCK_SHA" ]; then
+      pnpm install --frozen-lockfile --prefer-offline
+      printf "%s" "$LOCK_SHA" > "$LOCK_STAMP"
+    fi
   fi
   pnpm run build && pnpm run typecheck
 }
