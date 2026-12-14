@@ -65,7 +65,7 @@ run_slot() {
 slot_build_typecheck() {
   if [ -f "package.json" ]; then
     LOCK_STAMP="node_modules/.pnpm-lock.sha256"
-    LOCK_SHA="$(shasum -a 256 pnpm-lock.yaml | awk '{print $1}')"
+    LOCK_SHA="$({ printf '%s\n' pnpm-lock.yaml; [ -f pnpm-workspace.yaml ] && printf '%s\n' pnpm-workspace.yaml; find . -maxdepth 3 -name package.json -not -path '*/node_modules/*' | LC_ALL=C sort; } | xargs shasum -a 256 | shasum -a 256 | awk '{print $1}')"
     if [ ! -d node_modules ] || [ ! -f "$LOCK_STAMP" ] || [ "$(cat "$LOCK_STAMP" 2>/dev/null)" != "$LOCK_SHA" ]; then
       pnpm install --frozen-lockfile --prefer-offline
       printf "%s" "$LOCK_SHA" > "$LOCK_STAMP"
