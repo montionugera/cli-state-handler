@@ -1,8 +1,8 @@
 {
   "version": "1.14",
-  "in_progress": true,
+  "in_progress": false,
   "started_at": "2026-11-29T01:16:42.209089+00:00",
   "started_by": "claude-a6c35399",
-  "last_promoted_at": "2026-10-13T08:27:18.557266+00:00",
-  "last_promoted_version": "1.13"
+  "last_promoted_at": "2026-12-16T10:55:30.190526+00:00",
+  "last_promoted_version": "1.14"
 }
