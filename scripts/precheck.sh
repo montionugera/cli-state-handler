@@ -106,7 +106,28 @@ slot_static_ui_checks() {
   pnpm --filter @ucsa/docs test
 }
 
-for slot in build_typecheck unit_tests static_ui_checks; do
+# SLOT 4 - cross-project quality gates (F-050): self-test blocks, fix-needs-test warns
+slot_quality_gates() {
+  echo "quality-gates self-test  [blocking]"
+  ./scripts/quality-gates/test-quality-gates.sh
+  echo "quality-gate: fix needs a test  [warn]"
+  RELEASE_VERSION="$(python3 -c 'import json;print(json.load(open(".release.json"))["version"])')"
+  [ -n "$RELEASE_VERSION" ] || { echo ".release.json has no version"; exit 1; }
+  RELEASE_REF="release/$RELEASE_VERSION"
+  git rev-parse --verify --quiet "$RELEASE_REF" >/dev/null || RELEASE_REF="origin/$RELEASE_REF"
+  if ! git rev-parse --verify --quiet "$RELEASE_REF" >/dev/null; then
+    echo "   SKIPPED: no release/$RELEASE_VERSION branch here (local or origin)"
+  elif ! QG_BASE="$(git merge-base HEAD "$RELEASE_REF")"; then
+    echo "   SKIPPED: no merge-base with $RELEASE_REF (shallow clone?)"
+  elif [ "$QG_BASE" = "$(git rev-parse HEAD)" ]; then
+    echo "   SKIPPED: HEAD is on $RELEASE_REF itself; the feature worktree's run is the check"
+  else
+    QG_MODE=warn ./scripts/quality-gates/qg-bugfix-needs-test.sh "$QG_BASE" \
+      --exempt-file ./scripts/quality-gates/fix-exempt.txt
+  fi
+}
+
+for slot in quality_gates build_typecheck unit_tests static_ui_checks; do
   run_slot "$slot"
 done
 

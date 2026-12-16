@@ -676,5 +676,17 @@
     "shipped_at": "2026-10-13T07:59:33.587139+00:00",
     "shipped_sha": "dffe8001be9b0f55f011f0de35bee491c4599e46",
     "promoted_at": "2026-10-13T12:28:33.437908+00:00"
+  },
+  {
+    "id": "F-050",
+    "title": "Gate 1: cross-project quality gates (fix needs a test), warn mode",
+    "from_idea": "I-053",
+    "created_at": "2026-11-29T01:16:49.488772+00:00",
+    "claimed_by": "claude-a6c35399",
+    "status": "shipped",
+    "release_version": "1.14",
+    "claimed_at": "2026-11-29T01:16:52.052475+00:00",
+    "shipped_at": "2026-11-29T01:21:56.370365+00:00",
+    "shipped_sha": "ba205e599fed5758d6207359ae4a09abfe538c3e"
   }
 ]

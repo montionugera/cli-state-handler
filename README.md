@@ -2976,3 +2976,10 @@ dotnet test packages/com.ucsa.unity/Tests/Ucsa.Unity.Tests.csproj
 
 
 
+
+### Quality gates in Gate 1 (F-050)
+
+`scripts/precheck.sh` runs a `quality_gates` slot from `scripts/quality-gates/` (copies of the central scripts in `~/.claude/scripts/quality-gates/`; refresh them by hand with `cp`):
+
+- `test-quality-gates.sh`: the gates' own self-test. Blocking.
+- `qg-bugfix-needs-test.sh`: a commit whose subject starts with `fix:`, `bugfix:` or `hotfix:` (scope and `!` allowed), made on the feature branch since it left `release/<version>`, with no new or changed test file. **Warn mode** (`QG_MODE=warn`): it prints the commit and Gate 1 still passes. The step is skipped, with a line saying why, when there is no release branch (local or `origin/`), no common commit, or HEAD is the release branch itself. To exempt a commit, add a body line `No-Test: <reason>` or a line `<sha> <reason>` to `scripts/quality-gates/fix-exempt.txt`. `.github/workflows/ci.yml` also runs `precheck.sh`, where the release branch is usually absent and the step is skipped.
